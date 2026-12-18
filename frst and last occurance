@@ -1,0 +1,35 @@
+class Solution:
+    def frst(self,arr,x):
+        l=0
+        h=len(arr)-1
+        a=-1
+        while l<=h:
+            m=(l+h)//2
+            if arr[m]==x:
+                a=m
+                h=m-1
+            elif arr[m]<x:
+                l=m+1
+            else:
+                h=m-1
+        return a 
+    def last(self,arr,x):
+        l=0
+        h=len(arr)-1
+        a=-1
+        while l<=h:
+            m=(l+h)//2
+            if arr[m]==x:
+                a=m
+                l=m+1
+            elif arr[m]<x:
+                l=m+1
+            else:
+                h=m-1
+        return a           
+                
+    def find(self, arr, x):
+        f=self.frst(arr,x)
+        l=self.last(arr,x)
+        return [f,l]    
+        
