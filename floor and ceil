@@ -1,0 +1,23 @@
+class Solution:
+    def floor(self,arr,x):
+        f=-1
+        for i in arr:
+            if i<=x:
+                f=max(i,f)
+        return f        
+
+    def ceil(self,arr,x):
+        c=-1
+        for i in arr:
+            if i>=x:
+                if c==-1:
+                    c=i
+                else:   
+                    c=min(c,i)
+        return c
+        
+    def getFloorAndCeil(self, x: int, arr: list) -> list:
+        fl=self.floor(arr,x)
+        ce=self.ceil(arr,x)
+        return [fl,ce]
+       
