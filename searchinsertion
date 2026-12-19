@@ -1,0 +1,13 @@
+class Solution(object):
+    def searchInsert(self, nums, target):
+        l=0
+        h=len(nums)-1
+        a=len(nums)
+        while l<=h:
+            m=(l+h)//2
+            if nums[m]>=target:
+                a=m
+                h=m-1
+            else:
+                l=m+1
+        return a
